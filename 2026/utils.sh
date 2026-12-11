@@ -32,7 +32,7 @@ t=`echo "$page"  | sed -e '1,/For example/d'`
 # Perl code to apply the regex
 out=`perl -e'my $data = do { local $/; <> };
      my $regex = qr/(?<=<code>)(.|\n)*?(?=<\/code>)/mp;
-     if ( $data =~ /$regex/ ) {print "${^MATCH}"}' <<< $t`
+     if ( $data =~ /$regex/ ) {print "${^MATCH}"}' <<< "$t"`
 
 # Finally store the result in the sample file.
 cat <<< "$out" > $dirname/input.sample
